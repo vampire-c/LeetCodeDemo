@@ -3,19 +3,7 @@ package leetcode.problems;
 import leetcode.TreeNode;
 
 /*
- * Definition for a binary tree node
- * public class TreeNode
- *     int val
- *     TreeNode left
- *     TreeNode right
- *     TreeNode() {
- *     TreeNode(int val) { this.val = val;
- *     TreeNode(int val, TreeNode left, TreeNode right)
- *         this.val = val
- *         this.left = left
- *         this.right = right
- *
- * }
+给你一个整数数组 nums ，其中元素已经按 升序 排列，请你将其转换为一棵 平衡 二叉搜索树。
  */
 class Solution0108 {
 

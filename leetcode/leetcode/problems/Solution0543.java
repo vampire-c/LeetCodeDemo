@@ -3,19 +3,6 @@ package leetcode.problems;
 import leetcode.TreeNode;
 
 /*
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
 给你一棵二叉树的根节点，返回该树的 直径 。
 二叉树的 直径 是指树中任意两个节点之间最长路径的 长度 。
 这条路径可能经过也可能不经过根节点 root 。
