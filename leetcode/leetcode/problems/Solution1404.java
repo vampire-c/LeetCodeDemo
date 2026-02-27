@@ -1,5 +1,11 @@
 package leetcode.problems;
 
+/*
+给你一个以二进制形式表示的数字 s 。请你返回按下述规则将其减少到 1 所需要的步骤数：
+如果当前数字为偶数，则将其除以 2 。
+如果当前数字为奇数，则将其加上 1 。
+题目保证你总是可以按上述规则将测试用例变为 1 。
+ */
 class Solution1404 {
 
     static void main(String[] args) {
