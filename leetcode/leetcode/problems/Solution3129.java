@@ -14,7 +14,7 @@ arr 中每个长度超过 limit 的 子数组 都 同时 包含 0 和 1 。
 class Solution3129 {
 
     static void main(String[] args) {
-        new Solution3129().numberOfStableArrays(1, 1, 2);
+        new Solution3129().numberOfStableArrays2(3, 3, 2);
     }
 
     private static int MOD = 1_000_000_007;
@@ -27,7 +27,11 @@ class Solution3129 {
         for (int i = 1; i < MX; i++) {
             F[i] = F[i - 1] * i % MOD;
         }
+
         INV_F[MX - 1] = pow(F[MX - 1], MOD - 2);
+        for (int i = MX - 1; i > 0; i--) {
+            INV_F[i - 1] = INV_F[i] * i % MOD;
+        }
     }
 
     public int numberOfStableArrays(int zero, int one, int limit) {
@@ -52,8 +56,7 @@ class Solution3129 {
             }
             ans = (ans + (f0[i - 1] + f0[i] * 2 + f0[i + 1]) * f1) % MOD;
         }
-        // 保证结果非负
-        return (int) ((ans + MOD) % MOD);
+        return (int) ((ans + MOD) % MOD); // 保证结果非负
     }
 
     private long comb(int n, int m) {
@@ -74,21 +77,21 @@ class Solution3129 {
 
     public int numberOfStableArrays3(int zero, int one, int limit) {
         int[][][] f = new int[zero + 1][one + 1][2];
-        for (int i = 1; i <= Math.min(zero, limit); i++) {
+        for (int i = 1; i <= Math.min(limit, zero); i++) {
             f[i][0][0] = 1;
         }
-        for (int j = 1; j <= Math.min(one, limit); j++) {
+        for (int j = 1; j <= Math.min(limit, one); j++) {
             f[0][j][1] = 1;
         }
         for (int i = 1; i <= zero; i++) {
             for (int j = 1; j <= one; j++) {
                 // +MOD 保证答案非负
-                f[i][j][0] = (int) (
-                        ((long) f[i - 1][j][0] + f[i - 1][j][1] + (i > limit ? MOD - f[i - limit - 1][j][1] : 0))
-                                % MOD);
-                f[i][j][1] = (int) (
-                        ((long) f[i][j - 1][0] + f[i][j - 1][1] + (j > limit ? MOD - f[i][j - limit - 1][0] : 0))
-                                % MOD);
+                f[i][j][0] = (int) ((
+                        (long) f[i - 1][j][0] + f[i - 1][j][1] + (i > limit ? MOD - f[i - limit - 1][j][1] : 0)
+                ) % MOD);
+                f[i][j][1] = (int) ((
+                        (long) f[i][j - 1][0] + f[i][j - 1][1] + (j > limit ? MOD - f[i][j - limit - 1][0] : 0)
+                ) % MOD);
             }
         }
         return (f[zero][one][0] + f[zero][one][1]) % MOD;
@@ -96,39 +99,37 @@ class Solution3129 {
 
     public int numberOfStableArrays2(int zero, int one, int limit) {
         int[][][] memo = new int[zero + 1][one + 1][2];
-        for (int[][] ints : memo) {
-            for (int[] i : ints) {
-                Arrays.fill(i, -1);
-                // -1 表示没有计算过
+        for (int[][] m : memo) {
+            for (int[] m2 : m) {
+                Arrays.fill(m2, -1); // -1 表示没有计算过
             }
         }
         return (dfs(zero, one, 0, limit, memo) + dfs(zero, one, 1, limit, memo)) % MOD;
     }
 
     private int dfs(int i, int j, int k, int limit, int[][][] memo) {
-        if (i == 0) {
-            // 递归边界
+        if (i == 0) { // 递归边界
             return k == 1 && j <= limit ? 1 : 0;
         }
-        if (j == 0) {
-            // 递归边界
+        if (j == 0) { // 递归边界
             return k == 0 && i <= limit ? 1 : 0;
         }
-        if (memo[i][j][k] != -1) {
-            // 之前计算过
+        if (memo[i][j][k] != -1) { // 之前计算过
             return memo[i][j][k];
         }
         if (k == 0) {
-            // +MOD 保证答案非负
-            memo[i][j][k] = (int) (
-                    ((long) dfs(i - 1, j, 0, limit, memo) + dfs(i - 1, j, 1, limit, memo) +
-                            (i > limit ? MOD - dfs(i - limit - 1, j, 1, limit, memo) : 0))
-                            % MOD);
+            // + MOD 保证答案非负
+            memo[i][j][k] = (int) ((
+                    (long) dfs(i - 1, j, 0, limit, memo) +
+                            dfs(i - 1, j, 1, limit, memo) +
+                            (i > limit ? MOD - dfs(i - limit - 1, j, 1, limit, memo) : 0)
+            ) % MOD);
         } else {
-            memo[i][j][k] = (int) (
-                    ((long) dfs(i, j - 1, 0, limit, memo) + dfs(i, j - 1, 1, limit, memo) +
-                            (j > limit ? MOD - dfs(i, j - limit - 1, 0, limit, memo) : 0))
-                            % MOD);
+            memo[i][j][k] = (int) ((
+                    (long) dfs(i, j - 1, 0, limit, memo) +
+                            dfs(i, j - 1, 1, limit, memo) +
+                            (j > limit ? MOD - dfs(i, j - limit - 1, 0, limit, memo) : 0)
+            ) % MOD);
         }
         return memo[i][j][k];
     }
@@ -171,7 +172,6 @@ class Solution3129 {
             memo[zero][one][lastBit] = res % MOD;
         }
         return memo[zero][one][lastBit];
-
     }
 
     public int numberOfStableArrays0(int zero, int one, int limit) {
@@ -192,7 +192,7 @@ class Solution3129 {
                             dp[i][j][lastBit] = 1;
                         }
                     } else if (lastBit == 0) {
-                        dp[i][j][lastBit] = dp[i - 1][j][0] + dp[i + 1][j][1];
+                        dp[i][j][lastBit] = dp[i - 1][j][0] + dp[i - 1][j][1];
                         if (i > limit) {
                             dp[i][j][lastBit] -= dp[i - limit - 1][j][1];
                         }
