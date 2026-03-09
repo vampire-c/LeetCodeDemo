@@ -14,7 +14,7 @@ arr 中每个长度超过 limit 的 子数组 都 同时 包含 0 和 1 。
 class Solution3129 {
 
     static void main(String[] args) {
-        new Solution3129().numberOfStableArrays2(3, 3, 2);
+        new Solution3129().numberOfStableArrays(3, 3, 2);
     }
 
     private static int MOD = 1_000_000_007;
