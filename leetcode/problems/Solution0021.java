@@ -1,14 +1,7 @@
 package problems;
 
 /*
- * Definition for singly-linked list.
- * public class entity.ListNode {
- *     int val;
- *     entity.ListNode next;
- *     entity.ListNode() {}
- *     entity.ListNode(int val) { this.val = val; }
- *     entity.ListNode(int val, entity.ListNode next) { this.val = val; this.next = next; }
- * }
+将两个升序链表合并为一个新的 升序 链表并返回。新链表是通过拼接给定的两个链表的所有节点组成的。
  */
 class Solution0021 {
 
