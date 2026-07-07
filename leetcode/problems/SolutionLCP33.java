@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 class SolutionLCP33 {
 

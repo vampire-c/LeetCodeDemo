@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 import java.util.ArrayList;
 import java.util.List;

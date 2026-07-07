@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给定一个长度为 n 的整数数组 height。

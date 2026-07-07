@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 作为一位web开发者， 懂得怎样去规划一个页面的尺寸是很重要的。

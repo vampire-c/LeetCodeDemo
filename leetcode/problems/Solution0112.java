@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 /*
 给你二叉树的根节点 root 和一个表示目标和的整数 targetSum 。
@@ -13,7 +13,7 @@ class Solution0112 {
     static void main(String[] args) {
 
         new Solution0112().hasPathSum(
-                new entity.TreeNode(5,
+                new TreeNode(5,
                         new TreeNode(4,
                                 new TreeNode(11,
                                         new TreeNode(7),
@@ -21,8 +21,8 @@ class Solution0112 {
                                 ),
                                 null
                         ),
-                        new entity.TreeNode(8,
-                                new entity.TreeNode(13),
+                        new TreeNode(8,
+                                new TreeNode(13),
                                 new TreeNode(4,
                                         null,
                                         new TreeNode(1)

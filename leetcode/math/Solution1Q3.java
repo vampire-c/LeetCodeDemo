@@ -1,4 +1,4 @@
-package math;
+package leetcode.math;
 
 class Solution1Q3 {
 

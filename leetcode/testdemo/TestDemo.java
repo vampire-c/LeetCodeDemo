@@ -1,4 +1,4 @@
-package testdemo;
+package leetcode.testdemo;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,7 +1,10 @@
-package problems;
+package leetcode.problems;
 
 import java.util.*;
 
+/*
+给你一个字符串数组，请你将 字母异位词 组合在一起。可以按任意顺序返回结果列表。
+ */
 class Solution0049 {
 
     public static void main(String[] args) {

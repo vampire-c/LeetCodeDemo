@@ -1,4 +1,4 @@
-package sort;
+package leetcode.sort;
 
 class Demo01Bubble {
     public static void main(String[] args) {

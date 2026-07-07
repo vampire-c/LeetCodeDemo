@@ -1,4 +1,4 @@
-package entity;
+package leetcode.entity;
 
 public class Pair<K, V> {
 

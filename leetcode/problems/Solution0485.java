@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给定一个二进制数组 nums ， 计算其中最大连续 1 的个数。

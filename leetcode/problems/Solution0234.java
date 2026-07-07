@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.ListNode;
+import leetcode.entity.ListNode;
 
 /*
  * Definition for singly-linked list.
@@ -17,18 +17,18 @@ class Solution0234 {
 
     static void main(String[] args) {
 
-        entity.ListNode listNode =
-                new entity.ListNode(1,
+        ListNode listNode =
+                new ListNode(1,
                         new ListNode(2,
                                 new ListNode(2,
-                                        new entity.ListNode(1
+                                        new ListNode(1
                                         ))));
 
         new Solution0234().isPalindrome(listNode);
     }
 
-    public boolean isPalindrome(entity.ListNode head) {
-        entity.ListNode mid = middleNode(head);
+    public boolean isPalindrome(ListNode head) {
+        ListNode mid = middleNode(head);
         ListNode reverse = reverseList(mid);
         while (reverse != null) {
             if (head.val != reverse.val) {
@@ -41,8 +41,8 @@ class Solution0234 {
     }
 
 
-    public ListNode middleNode(entity.ListNode head) {
-        entity.ListNode slow = head;
+    public ListNode middleNode(ListNode head) {
+        ListNode slow = head;
         ListNode fast = head;
         while (fast != null && fast.next != null) {
             slow = slow.next;
@@ -51,8 +51,8 @@ class Solution0234 {
         return slow;
     }
 
-    public ListNode reverseList(entity.ListNode head) {
-        entity.ListNode pre = null;
+    public ListNode reverseList(ListNode head) {
+        ListNode pre = null;
         while (head != null) {
             ListNode next = head.next;
             head.next = pre;

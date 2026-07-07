@@ -1,7 +1,6 @@
-package problems;
+package leetcode.problems;
 
-
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 /*
 给定一个非空特殊的二叉树，每个节点都是正数，并且每个节点的子节点数量只能为 2 或 0。
@@ -14,12 +13,12 @@ class Solution0671 {
 
     static void main(String[] args) {
         TreeNode treeNode =
-                new entity.TreeNode(
+                new TreeNode(
                         2,
                         new TreeNode(2),
                         new TreeNode(5,
-                                new entity.TreeNode(5),
-                                new entity.TreeNode(7)
+                                new TreeNode(5),
+                                new TreeNode(7)
                         ));
         new Solution0671().findSecondMinimumValue(treeNode);
     }
@@ -27,14 +26,14 @@ class Solution0671 {
     int ans;
     int rootValue;
 
-    public int findSecondMinimumValue(entity.TreeNode root) {
+    public int findSecondMinimumValue(TreeNode root) {
         ans = -1;
         rootValue = root.val;
         dfs(root);
         return ans;
     }
 
-    public void dfs(entity.TreeNode node) {
+    public void dfs(TreeNode node) {
         if (node == null) {
             return;
         }

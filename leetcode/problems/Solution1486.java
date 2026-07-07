@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给你两个整数，n 和 start 。

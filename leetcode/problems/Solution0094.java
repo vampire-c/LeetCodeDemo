@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,18 +20,22 @@ import java.util.List;
  *
  * }
  */
+
+/*
+给定一个二叉树的根节点 root ，返回 它的 中序 遍历 。
+ */
 class Solution0094 {
 
     public static void main(String[] args) {
         new Solution0094().inorderTraversal(
                 new TreeNode(1,
                         null, new TreeNode(2,
-                        new entity.TreeNode(3), null)
+                        new TreeNode(3), null)
                 )
         );
     }
 
-    public List<Integer> inorderTraversal(entity.TreeNode root) {
+    public List<Integer> inorderTraversal(TreeNode root) {
         List<Integer> ans = new ArrayList<>();
         inorder(root, ans);
         return ans;

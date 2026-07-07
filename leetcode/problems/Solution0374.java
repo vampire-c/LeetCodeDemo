@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.GuessGame;
+import leetcode.entity.GuessGame;
 
 /*
 我们正在玩猜数字游戏。猜数字游戏的规则如下：

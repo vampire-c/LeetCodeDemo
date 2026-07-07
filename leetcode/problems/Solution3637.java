@@ -1,5 +1,15 @@
-package problems;
+package leetcode.problems;
 
+/*
+给你一个长度为 n 的整数数组 nums。
+
+如果存在索引 0 < p < q < n − 1，使得数组满足以下条件，则称其为 三段式数组（trionic）：
+
+nums[0...p] 严格 递增，
+nums[p...q] 严格 递减，
+nums[q...n − 1] 严格 递增。
+如果 nums 是三段式数组，返回 true；否则，返回 false。
+ */
 class Solution3637 {
 
     static void main(String[] args) {

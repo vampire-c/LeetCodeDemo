@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.ListNode;
+import leetcode.entity.ListNode;
 
 /*
 给你两个 非空 的链表，表示两个非负的整数。
@@ -12,12 +12,12 @@ class Solution0002 {
 
     static void main(String[] args) {
 
-        ListNode l1 = new entity.ListNode(
+        ListNode l1 = new ListNode(
                 2, new ListNode(
-                4, new entity.ListNode(
+                4, new ListNode(
                 3)));
-        entity.ListNode l2 = new ListNode(
-                5, new entity.ListNode(
+        ListNode l2 = new ListNode(
+                5, new ListNode(
                 6, new ListNode(
                 4)));
         ListNode listNode = new Solution0002().addTwoNumbers(l1, l2);
@@ -38,7 +38,7 @@ class Solution0002 {
             // 本位值
             sum = sum % 10;
             if (head == null) {
-                head = tail = new entity.ListNode(sum);
+                head = tail = new ListNode(sum);
             } else {
                 tail.next = new ListNode(sum);
                 tail = tail.next;
@@ -51,7 +51,7 @@ class Solution0002 {
             }
         }
         if (carry > 0) {
-            tail.next = new entity.ListNode(carry);
+            tail.next = new ListNode(carry);
         }
         return head;
     }

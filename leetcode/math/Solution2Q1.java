@@ -1,4 +1,4 @@
-package math;
+package leetcode.math;
 
 class Solution2Q1 {
     public boolean isUgly(int n) {

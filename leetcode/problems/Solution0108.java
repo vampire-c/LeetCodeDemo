@@ -1,6 +1,7 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+
+import leetcode.entity.TreeNode;
 
 /*
 给你一个整数数组 nums ，其中元素已经按 升序 排列，请你将其转换为一棵 平衡 二叉搜索树。
@@ -16,14 +17,14 @@ class Solution0108 {
         return dfs;
     }
 
-    private entity.TreeNode dfs(int[] nums, int left, int right) {
+    private TreeNode dfs(int[] nums, int left, int right) {
         if (left == right) {
             return null;
         }
         int m = (left + right) >>> 1;
         TreeNode dfs1 = dfs(nums, left, m);
-        entity.TreeNode dfs2 = dfs(nums, m + 1, right);
+        TreeNode dfs2 = dfs(nums, m + 1, right);
         int num = nums[m];
-        return new entity.TreeNode(num, dfs1, dfs2);
+        return new TreeNode(num, dfs1, dfs2);
     }
 }

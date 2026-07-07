@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 /*
 给定二叉树的根节点 root ，返回所有左叶子之和。
@@ -11,12 +11,12 @@ class Solution0404 {
         TreeNode treeNode =
                 new TreeNode(3,
                         new TreeNode(9,
-                                new entity.TreeNode(2),
+                                new TreeNode(2),
                                 new TreeNode(15)
                         ),
-                        new entity.TreeNode(20,
-                                new entity.TreeNode(9),
-                                new entity.TreeNode(7)
+                        new TreeNode(20,
+                                new TreeNode(9),
+                                new TreeNode(7)
                         )
                 );
         int i = new Solution0404().sumOfLeftLeaves1(treeNode);
@@ -40,7 +40,7 @@ class Solution0404 {
         return ans;
     }
 
-    private void dfs(entity.TreeNode root) {
+    private void dfs(TreeNode root) {
         if (root == null) return;
         dfs(root.left);
         dfs(root.right);

@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 你和你的朋友，两个人一起玩 Nim 游戏：

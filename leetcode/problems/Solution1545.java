@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给你两个正整数 n 和 k，二进制字符串  Sn 的形成规则如下：

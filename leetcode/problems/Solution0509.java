@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 斐波那契数 （通常用 F(n) 表示）形成的序列称为 斐波那契数列 。

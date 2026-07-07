@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,12 +12,12 @@ import java.util.List;
 class Solution0530 {
 
     static void main(String[] args) {
-        entity.TreeNode treeNode =
-                new entity.TreeNode(
+        TreeNode treeNode =
+                new TreeNode(
                         4,
-                        new entity.TreeNode(2,
+                        new TreeNode(2,
                                 new TreeNode(1),
-                                new entity.TreeNode(3)
+                                new TreeNode(3)
                         ),
                         new TreeNode(6)
                 );
@@ -27,7 +27,7 @@ class Solution0530 {
 
     List<Integer> ret = new ArrayList<>();
 
-    public int getMinimumDifference(entity.TreeNode root) {
+    public int getMinimumDifference(TreeNode root) {
         dfs(root);
         int ans = Integer.MAX_VALUE;
         for (int i = 1; i < ret.size(); i++) {
@@ -37,7 +37,7 @@ class Solution0530 {
     }
 
 
-    private void dfs(entity.TreeNode root) {
+    private void dfs(TreeNode root) {
         if (root == null) return;
         dfs(root.left);
         ret.add(root.val);

@@ -1,4 +1,9 @@
-package problems;
+package leetcode.problems;
+
+import leetcode.entity.Node;
+
+import java.util.*;
+
 /*
 // Definition for a entity.Node.
 class entity.Node {
@@ -18,10 +23,6 @@ class entity.Node {
 };
 */
 
-import entity.Node;
-
-import java.util.*;
-
 /*
 给定一个 N 叉树，找到其最大深度。
 最大深度是指从根节点到最远叶子节点的最长路径上的节点总数。
@@ -31,17 +32,17 @@ class Solution0559 {
 
     static void main(String[] args) {
 
-        List<entity.Node> nodes3 = new ArrayList<>();
-        nodes3.add(new entity.Node(5));
+        List<Node> nodes3 = new ArrayList<>();
+        nodes3.add(new Node(5));
         nodes3.add(new Node(6));
-        entity.Node node3 = new entity.Node(3, nodes3);
+        Node node3 = new Node(3, nodes3);
 
-        List<entity.Node> nodes1 = new ArrayList<>();
+        List<Node> nodes1 = new ArrayList<>();
         nodes1.add(node3);
-        nodes1.add(new entity.Node(2));
+        nodes1.add(new Node(2));
         nodes1.add(new Node(4));
 
-        entity.Node node1 = new entity.Node(1, nodes1);
+        Node node1 = new Node(1, nodes1);
 
         new Solution0559().maxDepth(node1);
     }
@@ -52,14 +53,14 @@ class Solution0559 {
             return 0;
         }
         int ans = 0;
-        Deque<entity.Node> d = new ArrayDeque<>();
+        Deque<Node> d = new ArrayDeque<>();
         d.addLast(root);
         while (!d.isEmpty()) {
             int size = d.size();
             while (size-- > 0) {
-                entity.Node t = d.pollFirst();
+                Node t = d.pollFirst();
                 if (t != null && t.children != null) {
-                    for (entity.Node node : t.children) {
+                    for (Node node : t.children) {
                         d.addLast(node);
                     }
                 }
@@ -69,13 +70,13 @@ class Solution0559 {
         return ans;
     }
 
-    public int maxDepth1(entity.Node root) {
+    public int maxDepth1(Node root) {
         if (root == null) {
             return 0;
         }
         int ans = 0;
         if (root.children != null) {
-            for (entity.Node node : root.children) {
+            for (Node node : root.children) {
                 ans = Math.max(ans, maxDepth1(node));
             }
         }

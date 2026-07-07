@@ -1,6 +1,7 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+
+import leetcode.entity.TreeNode;
 
 /*
 给你一棵 完全二叉树 的根节点 root ，求出该树的节点个数。
@@ -13,19 +14,19 @@ class Solution0222 {
 
         TreeNode treeNode =
                 new TreeNode(1,
-                        new entity.TreeNode(2,
-                                new entity.TreeNode(4),
+                        new TreeNode(2,
+                                new TreeNode(4),
                                 new TreeNode(5)
                         ),
-                        new entity.TreeNode(3,
-                                new entity.TreeNode(6),
+                        new TreeNode(3,
+                                new TreeNode(6),
                                 null
                         )
                 );
         new Solution0222().countNodes(treeNode);
     }
 
-    public int countNodes(entity.TreeNode root) {
+    public int countNodes(TreeNode root) {
         if (root == null) return 0;
         int left = countLevel(root.left);
         int right = countLevel(root.right);
@@ -38,7 +39,7 @@ class Solution0222 {
         }
     }
 
-    public int countLevel(entity.TreeNode root) {
+    public int countLevel(TreeNode root) {
         int level = 0;
         while (root != null) {
             level++;

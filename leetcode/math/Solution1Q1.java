@@ -1,4 +1,4 @@
-package math;
+package leetcode.math;
 
 import java.util.Arrays;
 

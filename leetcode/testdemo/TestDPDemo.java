@@ -1,4 +1,4 @@
-package testdemo;
+package leetcode.testdemo;
 
 class TestDPDemo {
     public static void main(String[] args) {

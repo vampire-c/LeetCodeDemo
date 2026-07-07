@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 丑数 就是只包含质因数 2、3 和 5 的 正 整数。

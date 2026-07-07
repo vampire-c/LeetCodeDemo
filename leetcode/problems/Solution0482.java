@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给定一个许可密钥字符串 s，仅由字母、数字字符和破折号组成。字符串由 n 个破折号分成 n + 1 组。

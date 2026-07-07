@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给你一个整数 columnNumber ，返回它在 Excel 表中相对应的列名称。

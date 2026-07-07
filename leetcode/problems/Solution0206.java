@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.ListNode;
+import leetcode.entity.ListNode;
 
 /*
  * Definition for singly-linked list.

@@ -1,5 +1,4 @@
-package problems;
-
+package leetcode.problems;
 
 /*
 给你一个四舍五入到两位小数的非负浮点数 celsius 来表示温度，以 摄氏度（Celsius）为单位。

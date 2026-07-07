@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 import java.util.LinkedList;
 import java.util.Queue;
@@ -16,16 +16,16 @@ import java.util.Queue;
 class Solution0617 {
 
     static void main(String[] args) {
-        entity.TreeNode root1 = new entity.TreeNode(
+        TreeNode root1 = new TreeNode(
                 1,
-                new TreeNode(3, new entity.TreeNode(5), null),
+                new TreeNode(3, new TreeNode(5), null),
                 new TreeNode(2, null, new TreeNode(4))
         );
 
         TreeNode root2 = new TreeNode(
                 2,
                 new TreeNode(1, null, new TreeNode(4)),
-                new TreeNode(3, null, new entity.TreeNode(7))
+                new TreeNode(3, null, new TreeNode(7))
         );
 
         new Solution0617().mergeTrees(root1, root2);
@@ -46,12 +46,12 @@ class Solution0617 {
         queue1.offer(root1);
         queue2.offer(root2);
         while (!queue1.isEmpty() && !queue2.isEmpty()) {
-            entity.TreeNode node = queue.poll(), node1 = queue1.poll(), node2 = queue2.poll();
+            TreeNode node = queue.poll(), node1 = queue1.poll(), node2 = queue2.poll();
             TreeNode left1 = node1.left, left2 = node2.left;
             TreeNode right1 = node1.right, right2 = node2.right;
             if (left1 != null || left2 != null) {
                 if (left1 != null && left2 != null) {
-                    TreeNode left = new entity.TreeNode(left1.val + left2.val);
+                    TreeNode left = new TreeNode(left1.val + left2.val);
                     node.left = left;
                     queue.offer(left);
                     queue1.offer(left1);
@@ -93,7 +93,7 @@ class Solution0617 {
         return root1;
     }
 
-    public TreeNode mergeTrees1(TreeNode root1, entity.TreeNode root2) {
+    public TreeNode mergeTrees1(TreeNode root1, TreeNode root2) {
         if (root1 == null) {
             return root2;
         }

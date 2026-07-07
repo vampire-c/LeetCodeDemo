@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,11 +12,11 @@ import java.util.List;
 class Solution0257 {
 
     static void main(String[] args) {
-        entity.TreeNode treeNode =
+        TreeNode treeNode =
                 new TreeNode(1,
-                        new entity.TreeNode(2,
+                        new TreeNode(2,
                                 null,
-                                new entity.TreeNode(5)
+                                new TreeNode(5)
                         ),
                         new TreeNode(3)
                 );

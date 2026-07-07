@@ -1,6 +1,7 @@
-package problems;
+package leetcode.problems;
 
-import entity.ListNode;
+
+import leetcode.entity.ListNode;
 
 /*
  * Definition for singly-linked list.
@@ -17,12 +18,12 @@ class Solution0203 {
 
     static void main(String[] args) {
         ListNode listNode =
-                new entity.ListNode(1,
+                new ListNode(1,
                         new ListNode(2,
-                                new entity.ListNode(6,
+                                new ListNode(6,
                                         new ListNode(3,
-                                                new entity.ListNode(4,
-                                                        new entity.ListNode(5,
+                                                new ListNode(4,
+                                                        new ListNode(5,
                                                                 new ListNode(6)
                                                         )
                                                 )
@@ -35,7 +36,7 @@ class Solution0203 {
     }
 
 
-    public ListNode removeElements(entity.ListNode head, int val) {
+    public ListNode removeElements(ListNode head, int val) {
         ListNode dummy = new ListNode(0, head);
         ListNode cur = dummy;
         while (cur.next != null) {

@@ -1,14 +1,17 @@
-package problems;
+package leetcode.problems;
 
-import entity.ListNode;
+import leetcode.entity.ListNode;
 
+/*
+给定一个已排序的链表的头 head ， 删除所有重复的元素，使每个元素只出现一次 。返回 已排序的链表 。
+ */
 class Solution0083 {
 
     public static void main(String[] args) {
-        new Solution0083().deleteDuplicates(new entity.ListNode(1, new ListNode(1, new entity.ListNode(2))));
+        new Solution0083().deleteDuplicates(new ListNode(1, new ListNode(1, new ListNode(2))));
     }
 
-    public ListNode deleteDuplicates(entity.ListNode head) {
+    public ListNode deleteDuplicates(ListNode head) {
         if (head == null) {
             return null;
         }

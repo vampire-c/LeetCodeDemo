@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +12,7 @@ class Solution0144 {
 
     static void main(String[] args) {
         List<Integer> integers = new Solution0144().preorderTraversal(
-                new entity.TreeNode(1,
+                new TreeNode(1,
                         null,
                         new TreeNode(2,
                                 new TreeNode(3),
@@ -22,15 +22,15 @@ class Solution0144 {
         );
 
         List<Integer> integers1 = new Solution0144().preorderTraversal(
-                new entity.TreeNode(1,
+                new TreeNode(1,
                         new TreeNode(2,
                                 new TreeNode(4),
                                 new TreeNode(5,
-                                        new entity.TreeNode(6),
-                                        new entity.TreeNode(7)
+                                        new TreeNode(6),
+                                        new TreeNode(7)
                                 )
                         ),
-                        new entity.TreeNode(3,
+                        new TreeNode(3,
                                 null,
                                 new TreeNode(8,
                                         new TreeNode(9),

@@ -1,30 +1,31 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+
+import leetcode.entity.TreeNode;
 
 /*
 给定一个二叉树，判断它是否是 平衡二叉树(平衡二叉树 是指该树所有节点的左右子树的高度相差不超过 1。)
  */
 public class Solution0110 {
     public static void main(String[] args) {
-        entity.TreeNode treeNode =
-                new entity.TreeNode(3,
+        TreeNode treeNode =
+                new TreeNode(3,
                         new TreeNode(9),
-                        new entity.TreeNode(20,
-                                new entity.TreeNode(15),
-                                new entity.TreeNode(7)
+                        new TreeNode(20,
+                                new TreeNode(15),
+                                new TreeNode(7)
                         )
                 );
         new Solution0110().isBalanced(treeNode);
     }
 
 
-    public boolean isBalanced(entity.TreeNode root) {
+    public boolean isBalanced(TreeNode root) {
         int height = getHeight(root);
         return height != -1;
     }
 
-    private int getHeight(entity.TreeNode node) {
+    private int getHeight(TreeNode node) {
         if (node == null) {
             return 0;
         }

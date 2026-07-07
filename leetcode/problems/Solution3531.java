@@ -1,7 +1,14 @@
-package problems;
+package leetcode.problems;
 
 import java.util.Arrays;
 
+/*
+给你一个正整数 n，表示一个 n x n 的城市，同时给定一个二维数组 buildings，其中 buildings[i] = [x, y] 表示位于坐标 [x, y] 的一个 唯一 建筑。
+
+如果一个建筑在四个方向（左、右、上、下）中每个方向上都至少存在一个建筑，则称该建筑 被覆盖 。
+
+返回 被覆盖 的建筑数量。
+ */
 class Solution3531 {
 
     public static void main(String[] args) {

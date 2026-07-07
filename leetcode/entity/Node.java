@@ -1,4 +1,4 @@
-package entity;
+package leetcode.entity;
 
 import java.util.List;
 

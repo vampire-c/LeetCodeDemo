@@ -1,6 +1,7 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+
+import leetcode.entity.TreeNode;
 
 /*
 给定一个二叉树，找出其最小深度。
@@ -10,11 +11,11 @@ import entity.TreeNode;
 class Solution0111 {
     public static void main(String[] args) {
         new Solution0111().minDepth(
-                new entity.TreeNode(3,
-                        new entity.TreeNode(9),
+                new TreeNode(3,
+                        new TreeNode(9),
                         new TreeNode(20,
-                                new entity.TreeNode(15),
-                                new entity.TreeNode(7)
+                                new TreeNode(15),
+                                new TreeNode(7)
                         )
                 )
         );
@@ -22,12 +23,12 @@ class Solution0111 {
 
     int ans = Integer.MAX_VALUE;
 
-    public int minDepth(entity.TreeNode root) {
+    public int minDepth(TreeNode root) {
         dfs(root, 0);
         return root == null ? 0 : ans;
     }
 
-    private void dfs(entity.TreeNode node, int cnt) {
+    private void dfs(TreeNode node, int cnt) {
         if (node == null || ++cnt >= ans) {
             return;
         }

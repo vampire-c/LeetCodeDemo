@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给你一个正整数 n ，返回 2 和 n 的最小公倍数（正整数）。

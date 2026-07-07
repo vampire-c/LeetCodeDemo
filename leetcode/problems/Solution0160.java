@@ -1,6 +1,7 @@
-package problems;
+package leetcode.problems;
 
-import entity.ListNode;
+
+import leetcode.entity.ListNode;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -36,7 +37,7 @@ public class Solution0160 {
     static void main(String[] args) {
 
         ListNode a4 = new ListNode(4);
-        entity.ListNode a1 = new ListNode(1);
+        ListNode a1 = new ListNode(1);
 
         ListNode b5 = new ListNode(5);
         ListNode b6 = new ListNode(6);

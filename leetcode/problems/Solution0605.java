@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 假设有一个很长的花坛，一部分地块种植了花，另一部分却没有。

@@ -1,6 +1,7 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+
+import leetcode.entity.TreeNode;
 
 /*
 给你两棵二叉树的根节点 p 和 q ，编写一个函数来检验这两棵树是否相同。
@@ -9,14 +10,14 @@ import entity.TreeNode;
 class Solution0100 {
 
     static void main(String[] args) {
-        entity.TreeNode treeNode1 =
+        TreeNode treeNode1 =
                 new TreeNode(
                         1,
                         new TreeNode(2),
                         new TreeNode(3)
                 );
-        entity.TreeNode treeNode2 =
-                new entity.TreeNode(
+        TreeNode treeNode2 =
+                new TreeNode(
                         1,
                         new TreeNode(2),
                         new TreeNode(3)
@@ -24,7 +25,7 @@ class Solution0100 {
         new Solution0100().isSameTree(treeNode1, treeNode2);
     }
 
-    public boolean isSameTree(entity.TreeNode p, entity.TreeNode q) {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
         if (p == null || q == null) {
             return p == q;
         }

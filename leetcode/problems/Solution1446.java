@@ -1,5 +1,10 @@
-package problems;
+package leetcode.problems;
 
+/*
+给你一个字符串 s ，字符串的「能量」定义为：只包含一种字符的最长非空子字符串的长度。
+
+请你返回字符串 s 的 能量。
+ */
 class Solution1446 {
 
     static void main(String[] args) {

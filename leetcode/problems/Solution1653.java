@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给你一个字符串 s ，它仅包含字符 'a' 和 'b'。

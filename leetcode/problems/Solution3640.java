@@ -1,5 +1,15 @@
-package problems;
+package leetcode.problems;
 
+/*
+给你一个长度为 n 的整数数组 nums。
+
+三段式子数组 是一个连续子数组 nums[l...r]（满足 0 <= l < r < n），并且存在下标 l < p < q < r，使得：
+
+nums[l...p] 严格 递增，
+nums[p...q] 严格 递减，
+nums[q...r] 严格 递增。
+请你从数组 nums 的所有三段式子数组中找出和最大的那个，并返回其 最大 和。
+ */
 class Solution3640 {
 
     static void main(String[] args) {

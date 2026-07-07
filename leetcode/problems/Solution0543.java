@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 /*
 给你一棵二叉树的根节点，返回该树的 直径 。
@@ -11,11 +11,11 @@ import entity.TreeNode;
 class Solution0543 {
 
     static void main(String[] args) {
-        entity.TreeNode treeNode =
-                new entity.TreeNode(
+        TreeNode treeNode =
+                new TreeNode(
                         1,
                         new TreeNode(2,
-                                new entity.TreeNode(4),
+                                new TreeNode(4),
                                 new TreeNode(5)
                         ),
                         new TreeNode(3)
@@ -25,7 +25,7 @@ class Solution0543 {
 
     int ans;
 
-    public int diameterOfBinaryTree(entity.TreeNode root) {
+    public int diameterOfBinaryTree(TreeNode root) {
         ans = 1;
         depth(root);
         return ans - 1;
@@ -41,7 +41,7 @@ class Solution0543 {
         return Math.max(leftLength, rightLength) + 1;
     }
 
-    public int diameterOfBinaryTree1(entity.TreeNode root) {
+    public int diameterOfBinaryTree1(TreeNode root) {
         dfs(root);
         return ans;
     }

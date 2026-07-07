@@ -1,7 +1,6 @@
-package problems;
+package leetcode.problems;
 
-
-import entity.Node;
+import leetcode.entity.Node;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,12 +12,12 @@ n 叉树 在输入中按层序遍历进行序列化表示，每组子节点由�
 class Solution0589 {
 
     static void main(String[] args) {
-        List<entity.Node> list3 = new ArrayList<>();
+        List<Node> list3 = new ArrayList<>();
         Node node5 = new Node(5, new ArrayList<>());
         Node node6 = new Node(6, new ArrayList<>());
         list3.add(node5);
         list3.add(node6);
-        Node node3 = new entity.Node(3, list3);
+        Node node3 = new Node(3, list3);
 
         List<Node> list1 = new ArrayList<>();
         list1.add(node3);
@@ -33,6 +32,7 @@ class Solution0589 {
 
 
     List<Integer> ans = new ArrayList<>();
+
     public List<Integer> preorder(Node root) {
         dfs(root);
         return ans;

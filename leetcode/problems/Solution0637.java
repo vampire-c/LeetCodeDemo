@@ -1,8 +1,6 @@
-package problems;
+package leetcode.problems;
 
-
-
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -17,19 +15,19 @@ class Solution0637 {
 
     static void main(String[] args) {
 
-        entity.TreeNode treeNode = new entity.TreeNode(
+        TreeNode treeNode = new TreeNode(
                 3,
-                new entity.TreeNode(9),
-                new entity.TreeNode(
+                new TreeNode(9),
+                new TreeNode(
                         20,
-                        new entity.TreeNode(15),
-                        new entity.TreeNode(7)
+                        new TreeNode(15),
+                        new TreeNode(7)
                 ));
 
         new Solution0637().averageOfLevels(treeNode);
     }
 
-    public List<Double> averageOfLevels(entity.TreeNode root) {
+    public List<Double> averageOfLevels(TreeNode root) {
         List<Double> averages = new ArrayList<>();
         Queue<TreeNode> queue = new LinkedList<>();
         queue.offer(root);
@@ -37,9 +35,9 @@ class Solution0637 {
             double sum = 0;
             int size = queue.size();
             for (int i = 0; i < size; i++) {
-                entity.TreeNode node = queue.poll();
+                TreeNode node = queue.poll();
                 sum += node.val;
-                entity.TreeNode left = node.left;
+                TreeNode left = node.left;
                 TreeNode right = node.right;
                 if (left != null) {
                     queue.offer(left);
@@ -53,7 +51,7 @@ class Solution0637 {
         return averages;
     }
 
-    public List<Double> averageOfLevels1(entity.TreeNode root) {
+    public List<Double> averageOfLevels1(TreeNode root) {
         List<Integer> counts = new ArrayList<>();
         List<Double> sums = new ArrayList<>();
         dfs(root, 0, counts, sums);
@@ -65,7 +63,7 @@ class Solution0637 {
         return averages;
     }
 
-    public void dfs(entity.TreeNode root, int level, List<Integer> counts, List<Double> sums) {
+    public void dfs(TreeNode root, int level, List<Integer> counts, List<Double> sums) {
         if (root == null) {
             return;
         }

@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -19,7 +19,7 @@ class Solution0653 {
                                 new TreeNode(2),
                                 new TreeNode(4)
                         ),
-                        new entity.TreeNode(
+                        new TreeNode(
                                 6,
                                 null,
                                 new TreeNode(7)

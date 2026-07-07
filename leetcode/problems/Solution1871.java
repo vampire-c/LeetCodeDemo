@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 给你一个下标从 0 开始的二进制字符串 s 和两个整数 minJump 和 maxJump。

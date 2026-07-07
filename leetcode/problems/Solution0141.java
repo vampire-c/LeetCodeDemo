@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.ListNode;
+import leetcode.entity.ListNode;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -26,8 +26,8 @@ public class Solution0141 {
 
         ListNode listNode1 = new ListNode(3);
         ListNode listNode2 = new ListNode(2);
-        entity.ListNode listNode3 = new entity.ListNode(0);
-        entity.ListNode listNode4 = new entity.ListNode(-4);
+        ListNode listNode3 = new ListNode(0);
+        ListNode listNode4 = new ListNode(-4);
 
         listNode1.next = listNode2;
         listNode2.next = listNode3;
@@ -38,7 +38,7 @@ public class Solution0141 {
     }
 
     public boolean hasCycle(ListNode head) {
-        entity.ListNode slow = head;
+        ListNode slow = head;
         ListNode fast = head;
         while (fast != null && fast.next != null) {
             slow = slow.next;

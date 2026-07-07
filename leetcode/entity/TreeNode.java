@@ -1,4 +1,4 @@
-package entity;
+package leetcode.entity;
 
 public class TreeNode {
     public int val;

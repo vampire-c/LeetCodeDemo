@@ -1,4 +1,4 @@
-package entity;
+package leetcode.entity;
 
 public class ListNode {
     public int val;

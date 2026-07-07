@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 集合 s 包含从 1 到 n 的整数。不幸的是，因为数据错误，

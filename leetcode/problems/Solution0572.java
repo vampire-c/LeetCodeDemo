@@ -1,7 +1,7 @@
-package problems;
+package leetcode.problems;
 
-import entity.Pair;
-import entity.TreeNode;
+import leetcode.entity.Pair;
+import leetcode.entity.TreeNode;
 
 /*
 给你两棵二叉树 root 和 subRoot 。
@@ -25,8 +25,8 @@ class Solution0572 {
 
         TreeNode subRoot =
                 new TreeNode(4,
-                        new entity.TreeNode(1),
-                        new entity.TreeNode(2)
+                        new TreeNode(1),
+                        new TreeNode(2)
                 );
 
         new Solution0572().isSubtree1(root, subRoot);
@@ -60,7 +60,7 @@ class Solution0572 {
             return new Pair<>(0, false);
         }
         Pair<Integer, Boolean> left = dfs(node.left, subRoot, subHeight);
-        entity.Pair<Integer, Boolean> right = dfs(node.right, subRoot, subHeight);
+        Pair<Integer, Boolean> right = dfs(node.right, subRoot, subHeight);
         if (left.getValue() || right.getValue()) {
             return new Pair<>(0, true);
         }

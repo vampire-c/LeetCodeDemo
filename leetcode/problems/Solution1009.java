@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 /*
 每个非负整数 N 都有其二进制表示。

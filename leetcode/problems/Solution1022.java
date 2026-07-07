@@ -1,6 +1,6 @@
-package problems;
+package leetcode.problems;
 
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 /*
 给出一棵二叉树，其上每个结点的值都是 0 或 1 。每一条从根到叶的路径都代表一个从最高有效位开始的二进制数。
@@ -11,14 +11,14 @@ import entity.TreeNode;
 class Solution1022 {
     public static void main(String[] args) {
         TreeNode treeNode =
-                new entity.TreeNode(
+                new TreeNode(
                         1,
-                        new entity.TreeNode(0,
-                                new entity.TreeNode(0),
-                                new entity.TreeNode(1)
+                        new TreeNode(0,
+                                new TreeNode(0),
+                                new TreeNode(1)
                         ),
                         new TreeNode(1,
-                                new entity.TreeNode(0),
+                                new TreeNode(0),
                                 new TreeNode(1)
                         )
                 );
@@ -28,12 +28,12 @@ class Solution1022 {
 
     int sum = 0;
 
-    public int sumRootToLeaf1(entity.TreeNode root) {
+    public int sumRootToLeaf1(TreeNode root) {
         dfs1(root, 0);
         return sum;
     }
 
-    private void dfs1(entity.TreeNode node, int num) {
+    private void dfs1(TreeNode node, int num) {
         if (node == null) {
             return;
         }
@@ -46,11 +46,11 @@ class Solution1022 {
         dfs1(node.right, num);
     }
 
-    public int sumRootToLeaf(entity.TreeNode root) {
+    public int sumRootToLeaf(TreeNode root) {
         return dfs(root, 0);
     }
 
-    private int dfs(entity.TreeNode node, int val) {
+    private int dfs(TreeNode node, int val) {
         if (node == null) {
             return 0;
         }

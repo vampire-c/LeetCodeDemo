@@ -1,4 +1,4 @@
-package problems;
+package leetcode.problems;
 
 import java.util.HashSet;
 import java.util.Set;

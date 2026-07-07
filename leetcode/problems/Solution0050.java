@@ -1,5 +1,8 @@
-package problems;
+package leetcode.problems;
 
+/*
+实现 pow(x, n) ，即计算 x 的整数 n 次幂函数（即，xn ）。
+ */
 class Solution0050 {
 
     public static void main(String[] args) {

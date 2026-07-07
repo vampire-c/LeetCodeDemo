@@ -1,7 +1,6 @@
-package problems;
+package leetcode.problems;
 
-
-import entity.TreeNode;
+import leetcode.entity.TreeNode;
 
 /*
 给你一个二叉树的根节点 root ，计算并返回 整个树 的坡度 。
@@ -12,18 +11,18 @@ import entity.TreeNode;
 class Solution0563 {
 
     static void main(String[] args) {
-        entity.TreeNode treeNode =
+        TreeNode treeNode =
                 new TreeNode(
                         4,
-                        new entity.TreeNode(
+                        new TreeNode(
                                 2,
-                                new entity.TreeNode(3),
-                                new entity.TreeNode(5)
+                                new TreeNode(3),
+                                new TreeNode(5)
                         ),
-                        new entity.TreeNode(
+                        new TreeNode(
                                 9,
                                 null,
-                                new entity.TreeNode(7)
+                                new TreeNode(7)
                         )
                 );
 
@@ -32,12 +31,12 @@ class Solution0563 {
 
     int ans = 0;
 
-    public int findTilt(entity.TreeNode root) {
+    public int findTilt(TreeNode root) {
         dfs(root);
         return ans;
     }
 
-    public int dfs(entity.TreeNode root) {
+    public int dfs(TreeNode root) {
         if (root == null) {
             return 0;
         }
