@@ -19,7 +19,8 @@ class Solution0643 {
         }
         int maxSum = sum;
         for (int i = k; i < nums.length; i++) {
-            sum = sum - nums[i - k] + nums[i];
+            sum += nums[i];
+            sum -= nums[i - k];
             maxSum = Math.max(maxSum, sum);
         }
         return (double) maxSum / k;
