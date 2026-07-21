@@ -26,8 +26,9 @@ class Solution2841 {
     }
 
     public long maxSum(List<Integer> nums, int m, int k) {
-        int[] arr = new int[nums.size()];
-        for (int i = 0; i < arr.length; i++) {
+        int l = nums.size();
+        int[] arr = new int[l];
+        for (int i = 0; i < l; i++) {
             arr[i] = nums.get(i);
         }
 
@@ -35,7 +36,7 @@ class Solution2841 {
         long s = 0;
         Map<Integer, Integer> cnt = new HashMap<>();
 
-        for (int i = 0; i < arr.length; i++) {
+        for (int i = 0; i < l; i++) {
             s += arr[i];
             cnt.merge(arr[i], 1, Integer::sum);
 
