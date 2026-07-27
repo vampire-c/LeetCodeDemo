@@ -7,9 +7,30 @@ package leetcode.problems;
 class Solution1343 {
     public static void main(String[] args) {
         // int[] ints = {2, 2, 2, 2, 5, 5, 5, 8};
-        // new Solution1343().numOfSubarrays1(ints, 3, 4);
-        int[] ints = {11, 13, 17, 23, 29, 31, 7, 5, 2, 3};
-        new Solution1343().numOfSubarrays1(ints, 3, 5);
+        // new Solution1343().numOfSubarrays2(ints, 3, 4);
+        // int[] ints = {11, 13, 17, 23, 29, 31, 7, 5, 2, 3};
+        // new Solution1343().numOfSubarrays2(ints, 3, 5);
+        int[] ints = {1, 1, 1, 1, 1};
+        new Solution1343().numOfSubarrays2(ints, 1, 0);
+    }
+
+    public int numOfSubarrays2(int[] arr, int k, int threshold) {
+        int al = arr.length;
+        threshold *= k;
+        int ans = 0;
+        int sum = 0;
+        for (int i = 0; i < k - 1; i++) {
+            sum += arr[i];
+        }
+        for (int i = k - 1; i < al; i++) {
+            sum += arr[i];
+            if (sum >= threshold) {
+                ans++;
+            }
+            sum -= arr[i - k + 1];
+        }
+
+        return ans;
     }
 
     public int numOfSubarrays(int[] arr, int k, int threshold) {
