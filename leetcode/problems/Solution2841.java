@@ -31,24 +31,19 @@ class Solution2841 {
         for (int i = 0; i < l; i++) {
             arr[i] = nums.get(i);
         }
-
         long ans = 0;
         long s = 0;
         Map<Integer, Integer> cnt = new HashMap<>();
-
         for (int i = 0; i < l; i++) {
             s += arr[i];
             cnt.merge(arr[i], 1, Integer::sum);
-
             int left = i - k + 1;
             if (left < 0) {
                 continue;
             }
-
             if (cnt.size() >= m) {
                 ans = Math.max(ans, s);
             }
-
             int out = arr[left];
             s -= out;
             int c = cnt.get(out);
@@ -57,10 +52,8 @@ class Solution2841 {
             } else {
                 cnt.remove(out);
             }
-
         }
         return ans;
-
     }
 }
 
