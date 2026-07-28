@@ -32,23 +32,23 @@ class Solution2841 {
             arr[i] = nums.get(i);
         }
         long ans = 0;
-        long s = 0;
+        long sum = 0;
         Map<Integer, Integer> cnt = new HashMap<>();
         for (int i = 0; i < l; i++) {
-            s += arr[i];
+            sum += arr[i];
             cnt.merge(arr[i], 1, Integer::sum);
             int left = i - k + 1;
             if (left < 0) {
                 continue;
             }
             if (cnt.size() >= m) {
-                ans = Math.max(ans, s);
+                ans = Math.max(ans, sum);
             }
             int out = arr[left];
-            s -= out;
-            int c = cnt.get(out);
-            if (c > 1) {
-                cnt.put(out, c - 1);
+            sum -= out;
+            int x = cnt.get(out);
+            if (x > 1) {
+                cnt.put(out, x - 1);
             } else {
                 cnt.remove(out);
             }
