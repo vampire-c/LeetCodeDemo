@@ -9,7 +9,7 @@ package leetcode.problems;
 class Solution2379 {
     public static void main(String[] args) {
         // String blocks = "WBBWWBBWBW";
-        String blocks = "WWWWBBWBW";
+        String blocks = "WBBWWBWW";
         int k = 5;
         new Solution2379().minimumRecolors1(blocks, k);
     }
