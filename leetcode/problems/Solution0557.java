@@ -19,17 +19,14 @@ class Solution0557 {
                 left = i + 1;
             }
         }
-
         return String.valueOf(ca).trim();
     }
 
     private void reverse(char[] ca, int left, int right) {
-        while (left < right) {
+        for (; left < right; left++, right--) {
             char tmp = ca[left];
             ca[left] = ca[right];
             ca[right] = tmp;
-            left++;
-            right--;
         }
     }
 
