@@ -15,21 +15,30 @@ class Solution0541 {
 
     public String reverseStr(String s, int k) {
         char[] ca = s.toCharArray();
-        int i = 0;
-        for (; i < s.length(); ) {
+        for (int i = 0; i < s.length(); i += 2 * k) {
+            for (int left = i, right = Math.min(i + k, s.length()) - 1; left < right; left++, right--) {
+                char tmp = ca[left];
+                ca[left] = ca[right];
+                ca[right] = tmp;
+            }
+
+        }
+        return new String(ca);
+    }
+
+    public String reverseStr1(String s, int k) {
+        char[] ca = s.toCharArray();
+        for (int i = 0; i < s.length(); i += 2 * k) {
             reverse(ca, i, Math.min(i + k, s.length()) - 1);
-            i += 2 * k;
         }
         return new String(ca);
     }
 
     private void reverse(char[] ca, int left, int right) {
-        while (left < right) {
+        for (; left < right; left++, right--) {
             char tmp = ca[left];
             ca[left] = ca[right];
             ca[right] = tmp;
-            left++;
-            right--;
         }
     }
 }
