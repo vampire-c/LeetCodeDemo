@@ -17,6 +17,26 @@ class Solution0345 {
     public String reverseVowels(String s) {
         char[] ca = s.toCharArray();
         for (int left = 0, right = ca.length - 1; left < right; ) {
+            if (!("aeiouAEIOU".indexOf(ca[left]) >= 0)) {
+                left++;
+                continue;
+            }
+            if (!("aeiouAEIOU".indexOf(ca[right]) >= 0)) {
+                right--;
+                continue;
+            }
+            char temp = ca[left];
+            ca[left] = ca[right];
+            ca[right] = temp;
+            left++;
+            right--;
+        }
+        return new String(ca);
+    }
+
+    public String reverseVowels2(String s) {
+        char[] ca = s.toCharArray();
+        for (int left = 0, right = ca.length - 1; left < right; ) {
             if (!isVowel(ca[left])) {
                 left++;
                 continue;
