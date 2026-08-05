@@ -9,7 +9,7 @@ class Solution0643 {
 
     static void main(String[] args) {
         int[] ints = {1, 12, -5, -6, 50, 3};
-        new Solution0643().findMaxAverage(ints, 4);
+        new Solution0643().findMaxAverage1(ints, 4);
     }
 
     public double findMaxAverage(int[] nums, int k) {
@@ -17,26 +17,26 @@ class Solution0643 {
         for (int i = 0; i < k; i++) {
             sum += nums[i];
         }
-        int maxSum = sum;
+        int max = sum;
         for (int i = k; i < nums.length; i++) {
             sum += nums[i];
             sum -= nums[i - k];
-            maxSum = Math.max(maxSum, sum);
+            max = Math.max(max, sum);
         }
-        return (double) maxSum / k;
+        return (double) max / k;
     }
 
     public double findMaxAverage1(int[] nums, int k) {
-        int maxS = Integer.MIN_VALUE;
-        int s = 0;
+        int max = Integer.MIN_VALUE;
+        int sum = 0;
         for (int i = 0; i < nums.length; i++) {
-            s += nums[i];
+            sum += nums[i];
             if (i < k - 1) {
                 continue;
             }
-            maxS = Math.max(maxS, s);
-            s -= nums[i - k + 1];
+            max = Math.max(max, sum);
+            sum -= nums[i - k + 1];
         }
-        return (double) maxS / k;
+        return (double) max / k;
     }
 }
