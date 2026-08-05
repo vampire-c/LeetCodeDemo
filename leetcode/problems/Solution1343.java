@@ -6,12 +6,46 @@ package leetcode.problems;
  */
 class Solution1343 {
     public static void main(String[] args) {
-        // int[] ints = {2, 2, 2, 2, 5, 5, 5, 8};
-        // new Solution1343().numOfSubarrays2(ints, 3, 4);
+        int[] ints = {2, 2, 2, 2, 5, 5, 5, 8};
+        new Solution1343().numOfSubarrays(ints, 3, 4);
         // int[] ints = {11, 13, 17, 23, 29, 31, 7, 5, 2, 3};
-        // new Solution1343().numOfSubarrays2(ints, 3, 5);
-        int[] ints = {1, 1, 1, 1, 1};
-        new Solution1343().numOfSubarrays2(ints, 1, 0);
+        // new Solution1343().numOfSubarrays(ints, 3, 5);
+        // int[] ints = {1, 1, 1, 1, 1};
+        // new Solution1343().numOfSubarrays(ints, 1, 0);
+    }
+
+    public int numOfSubarrays(int[] arr, int k, int threshold) {
+        int target = k * threshold;
+        int ans = 0;
+        int sum = 0;
+        for (int i = 0; i < arr.length; i++) {
+            sum += arr[i];
+            int left = i - k + 1;
+            if (left < 0) {
+                continue;
+            }
+            if (sum >= target) {
+                ans++;
+            }
+            sum -= arr[left];
+        }
+        return ans;
+    }
+
+    public int numOfSubarrays3(int[] arr, int k, int threshold) {
+        int ans = 0;
+        int s = 0;
+        for (int i = 0; i < arr.length; i++) {
+            s += arr[i];
+            if (i < k - 1) {
+                continue;
+            }
+            if (s >= k * threshold) {
+                ans++;
+            }
+            s -= arr[i - k + 1];
+        }
+        return ans;
     }
 
     public int numOfSubarrays2(int[] arr, int k, int threshold) {
@@ -30,22 +64,6 @@ class Solution1343 {
             sum -= arr[i - k + 1];
         }
 
-        return ans;
-    }
-
-    public int numOfSubarrays(int[] arr, int k, int threshold) {
-        int ans = 0;
-        int s = 0;
-        for (int i = 0; i < arr.length; i++) {
-            s += arr[i];
-            if (i < k - 1) {
-                continue;
-            }
-            if (s >= k * threshold) {
-                ans++;
-            }
-            s -= arr[i - k + 1];
-        }
         return ans;
     }
 
