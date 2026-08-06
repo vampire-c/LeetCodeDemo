@@ -21,21 +21,17 @@ class Solution2090 {
 
     public int[] getAverages(int[] nums, int k) {
         int l = nums.length;
-        int s = k * 2 + 1;
         int[] ans = new int[l];
         Arrays.fill(ans, -1);
-
         long sum = 0;
-
         for (int i = 0; i < l; i++) {
             sum += nums[i];
             if (i < 2 * k) {
                 continue;
             }
-            ans[i - k] = (int) (sum / s);
+            ans[i - k] = (int) (sum / (k * 2 + 1));
             sum -= nums[i - k * 2];
         }
-
         return ans;
     }
 }
