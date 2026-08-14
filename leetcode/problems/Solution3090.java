@@ -1,6 +1,8 @@
 package leetcode.problems;
 
-
+/*
+给你一个字符串 s ，请找出满足每个字符最多出现两次的最长子字符串，并返回该子字符串的 最大 长度。
+ */
 class Solution3090 {
     public static void main(String[] args) {
         String s = "bcbbbcba";
