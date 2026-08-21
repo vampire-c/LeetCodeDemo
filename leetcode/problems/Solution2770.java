@@ -100,17 +100,17 @@ class Solution2770 {
     public int maximumJumps1(int[] nums, int target) {
         int n = nums.length;
         int[] memo = new int[n];
-        int ans = dfs(n - 1, nums, target, memo);
+        int ans = dfs1(n - 1, nums, target, memo);
         return ans < 0 ? -1 : ans;
     }
 
-    public int dfs(int n, int[] nums, int target, int[] memo) {
+    public int dfs1(int n, int[] nums, int target, int[] memo) {
         if (n == 0) return 0;
         if (memo[n] != 0) return memo[n];
         int ans = Integer.MIN_VALUE;
         for (int i = 0; i < n; i++) {
             if (Math.abs(nums[i] - nums[n]) <= target) {
-                ans = Math.max(ans, dfs(i, nums, target, memo) + 1);
+                ans = Math.max(ans, dfs1(i, nums, target, memo) + 1);
             }
         }
         memo[n] = ans;
