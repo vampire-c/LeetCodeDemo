@@ -8,7 +8,8 @@ import java.util.Map;
  */
 class Solution0423 {
     public static void main(String[] args) {
-        new Solution0423();
+        String s = "owoztneoer";
+        new Solution0423().originalDigits(s);
     }
 
     public String originalDigits(String s) {
