@@ -13,17 +13,8 @@ class Solution3870 {
         new Solution3870().countCommas(n);
     }
 
-    public long countCommas(long n) {
-        long ans = 0;
-        // 从低到高，枚举逗号的位置
-        for (long i = 1000; i <= n; i *= 1000) {
-            // [low, n] 中的每个数都在这个位置上有一个逗号
-            ans += n - i + 1;
-        }
-        return ans;
-    }
 
-    public int countCommas1(int n) {
+    public int countCommas(int n) {
         int ans = 0;
         // 从低到高，枚举逗号的位置
         for (int i = 1000; i <= n; i *= 1000) {
