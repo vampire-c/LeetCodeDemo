@@ -1,8 +1,6 @@
 package leetcode.problems;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /*
 给你一个整数数组 arr ，请你将数组中的每个元素替换为它们排序后的序号。
@@ -13,11 +11,31 @@ import java.util.Map;
  */
 class Solution1331 {
     public static void main(String[] args) {
-        int[] arr = new int[]{40, 10, 20, 30};
+        int[] arr = new int[]{40, 10, 20, 30, 10};
         new Solution1331().arrayRankTransform(arr);
     }
 
     public int[] arrayRankTransform(int[] arr) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i : arr) {
+            map.put(i, 0);
+        }
+        int[] ints = new int[map.size()];
+        int x = 0;
+        for (Integer s : map.keySet()) {
+            ints[x++] = s;
+        }
+        Arrays.sort(ints);
+        for (int i = 0; i < ints.length; i++) {
+            map.put(ints[i], i + 1);
+        }
+        for (int i = 0; i < arr.length; i++) {
+            arr[i] = map.get(arr[i]);
+        }
+        return arr;
+    }
+
+    public int[] arrayRankTransform2(int[] arr) {
         // 排序
         int[] sortedArr = arr.clone();
         Arrays.sort(sortedArr);
