@@ -8,7 +8,8 @@ package leetcode.problems;
 class Solution1306 {
     public static void main(String[] args) {
         int[] arr = new int[]{4, 2, 3, 0, 3, 1, 2};
-        new Solution1306();
+        int start = 5;
+        new Solution1306().canReach(arr,start);
     }
 
     public boolean canReach(int[] arr, int start) {
