@@ -10,7 +10,6 @@ Alice 和 Bob 玩一个游戏，两人轮流行动，Alice 先手 。
 Bob 获胜的条件是 num 中前一半数字的和 等于 后一半数字的和。Alice 获胜的条件是前一半的和与后一半的和 不相等 。
 比方说，游戏结束时 num = "243801" ，那么 Bob 获胜，因为 2+4+3 = 8+0+1 。如果游戏结束时 num = "243803" ，那么 Alice 获胜，因为 2+4+3 != 8+0+3 。
 在 Alice 和 Bob 都采取 最优 策略的前提下，如果 Alice 获胜，请返回 true ，如果 Bob 获胜，请返回 false 。
-林火 吕木 X木 悠风 X水 X冰 影影 石土 雯媚
  */
 class Solution1927 {
     public static void main(String[] args) {
