@@ -3,7 +3,8 @@ package leetcode.problems;
 
 class Solution0316 {
     public static void main(String[] args) {
-        new Solution0316();
+        String s = "bcabc";
+        new Solution0316().removeDuplicateLetters(s);
     }
 
     public String removeDuplicateLetters(String s) {
@@ -21,7 +22,7 @@ class Solution0316 {
             }
             // 设 x = ans.charAt(ans.length() - 1)，
             // 如果 c < x，且右边还有 x，那么可以把 x 去掉，因为后面可以重新把 x 加到 ans 中
-            while (!ans.isEmpty() && c<ans.charAt(ans.length()-1) && left[ans.charAt(ans.length()-1)-'a']>0) {
+            while (!ans.isEmpty() && c < ans.charAt(ans.length() - 1) && left[ans.charAt(ans.length() - 1) - 'a'] > 0) {
                 inAns[ans.charAt(ans.length() - 1) - 'a'] = false; // 标记栈顶不在 ans 中
                 ans.deleteCharAt(ans.length() - 1);
             }
