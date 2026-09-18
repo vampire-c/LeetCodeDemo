@@ -13,7 +13,8 @@ import java.util.Arrays;
  */
 class Solution0486 {
     public static void main(String[] args) {
-        new Solution0486();
+        int[] nums = new int[]{1, 5, 2};
+        new Solution0486().predictTheWinner(nums);
     }
 
     public boolean predictTheWinner(int[] nums) {
