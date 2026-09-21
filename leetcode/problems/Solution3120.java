@@ -1,5 +1,6 @@
 package leetcode.problems;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -11,6 +12,25 @@ class Solution3120 {
     public static void main(String[] args) {
         String word = "aaAbcBC";
         new Solution3120().numberOfSpecialChars(word);
+    }
+
+    public int numberOfSpecialChars3(String word) {
+        int ans = 0;
+        char[] ca = word.toCharArray();
+        int[] cnt = new int[27];
+        Arrays.sort(ca);
+        for (char c : ca) {
+            int x = c & 31;
+            if ((c & 32) > 0) {
+                if (cnt[x] == 1) {
+                    ans++;
+                    cnt[x] = 0;
+                }
+            } else {
+                cnt[x] = 1;
+            }
+        }
+        return ans;
     }
 
     public int numberOfSpecialChars(String word) {
