@@ -9,7 +9,7 @@ class Solution0034 {
     public static void main(String[] args) {
         int[] nums = new int[]{5, 7, 7, 8, 8, 10};
         int target = 8;
-        new Solution0034().searchRange1(nums, target);
+        new Solution0034().searchRange2(nums, target);
     }
 
     /*
