@@ -11,10 +11,33 @@ package leetcode.problems;
  */
 class Solution1541 {
     public static void main(String[] args) {
-        new Solution1541();
+        String s = "(()))";
+        new Solution1541().minInsertions(s);
     }
 
     public int minInsertions(String s) {
-
+        char[] chars = s.toCharArray();
+        int n = chars.length;
+        int left = 0; // 未配对的左括号个数
+        int ans = 0;
+        for (int i = 0; i < n; i++) {
+            if (chars[i] == '(') {
+                left++; // 未配对的左括号
+                continue;
+            }
+            if (left > 0) {
+                left--; // 左右括号配对
+            } else {
+                ans++; // 右括号太多了, 补一个左括号
+            }
+            // 必须有两个连续的右括号, 也就是 chars[i+1] 必须也是右括号
+            if (i < n - 1 && chars[i + 1] == ')') {
+                i++;
+            } else {
+                ans++; // 补一个右括号
+            }
+        }
+        // 左括号太多了, 补上缺失的右括号
+        return ans + left * 2;
     }
 }
