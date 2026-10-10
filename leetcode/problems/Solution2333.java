@@ -36,7 +36,7 @@ class Solution2333 {
 
         Arrays.sort(nums1);
         for (int i = n - 1; ; i--) {
-            int m = n - 1;
+            int m = n - i;
             long v = nums1[i];
             long c = m * (v - (i > 0 ? nums1[i - 1] : 0));
             ans -= v * v; // 撤销上面的 ans += nums1[i] * nums1[i]
