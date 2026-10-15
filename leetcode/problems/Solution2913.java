@@ -27,7 +27,7 @@ class Solution2913 {
             Set<Integer> set = new HashSet<>();
             for (int j = i; j < n; j++) {
                 set.add(nums.get(j));
-                res += set.size() + set.size();
+                res += set.size() * set.size();
             }
         }
         return res;
