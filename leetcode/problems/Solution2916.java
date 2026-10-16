@@ -14,25 +14,22 @@ import java.util.*;
  */
 class Solution2916 {
     public static void main(String[] args) {
-        List<Integer> nums = new ArrayList<>();
-        nums.add(1);
-        nums.add(2);
-        nums.add(1);
+        int[] nums = new int[]{1, 2, 1};
         new Solution2916().sumCounts(nums);
     }
 
     private long[] sum;
     private int[] todo;
 
-    public int sumCounts(List<Integer> nums) {
-        int n = nums.size();
+    public int sumCounts(int[] nums) {
+        int n = nums.length;
         sum = new long[n * 4];
         todo = new int[n * 4];
         long ans = 0;
         long s = 0;
         Map<Integer, Integer> last = new HashMap<>();
         for (int i = 1; i <= n; i++) {
-            int x = nums.get(i - 1);
+            int x = nums[i - 1];
             int j = last.getOrDefault(x, 0);
             s += queryAndAdd1(1, 1, n, j + 1, i) * 2 + i - j;
             ans = (ans + s) % 10_0000_0007;
