@@ -15,6 +15,49 @@ class Solution0115 {
     public int numDistinct(String s, String t) {
         int n = s.length();
         int m = t.length();
+        if (n < m) {
+            return 0;
+        }
+
+        char[] chars = s.toCharArray();
+        char[] chart = t.toCharArray();
+        int[] f = new int[m + 1];
+        f[0] = 1;
+        for (int i = 0; i < n; i++) {
+            for (int j = Math.min(i, m - 1); j >= Math.max(m - n + i, 0); j--) {
+                if (chars[i] == chart[j]) {
+                    f[j + 1] += f[j];
+                }
+            }
+        }
+        return f[m];
+    }
+
+    public int numDistinct2(String s, String t) {
+        int n = s.length();
+        int m = t.length();
+        if (n < m) {
+            return 0;
+        }
+        char[] chars = s.toCharArray();
+        char[] chart = t.toCharArray();
+        int[][] f = new int[n + 1][m + 1];
+        f[0][0] = 1;
+        for (int i = 0; i < n; i++) {
+            f[i + 1][0] = 1;
+            for (int j = Math.max(m - n + i, 0); j < Math.min(i + 1, m); j++) {
+                f[i + 1][j + 1] = f[i][j + 1];
+                if (chars[i] == chart[j]) {
+                    f[i + 1][j + 1] += f[i][j];
+                }
+            }
+        }
+        return f[n][m];
+    }
+
+    public int numDistinct1(String s, String t) {
+        int n = s.length();
+        int m = t.length();
         int[][] memo = new int[n][m];
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
