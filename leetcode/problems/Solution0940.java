@@ -5,7 +5,7 @@ import java.util.Arrays;
 /*
 给定一个字符串 s，计算 s 的 不同非空子序列 的个数。因为结果可能很大，所以返回答案需要对 10^9 + 7 取余 。
 字符串的 子序列 是经由原字符串删除一些（也可能不删除）字符但不改变剩余字符相对位置的一个新字符串。
-例如，"ace" 是 "abcde" 的一个子序列，但 "aec" 不是。
+ 例如，"ace" 是 "abcde" 的一个子序列，但 "aec" 不是。
  */
 class Solution0940 {
     public static void main(String[] args) {
@@ -13,7 +13,7 @@ class Solution0940 {
         new Solution0940().distinctSubseqII(s);
     }
 
-    private static final int MOD = 1_000_000_007;
+    private static final int MOD = 10_0000_0007;
 
     public int distinctSubseqII(String s) {
         int total = 0;
