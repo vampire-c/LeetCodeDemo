@@ -51,7 +51,7 @@ class Solution3348 {
             while (++s[i] <= '9') {
                 long tt = leftT[i] / gcd(leftT[i], s[i] - '0');
                 int k = 9;
-                for (int j = n - 1; j > 1; j--) {
+                for (int j = n - 1; j > i; j--) {
                     while (tt % k != 0) {
                         k--;
                     }
