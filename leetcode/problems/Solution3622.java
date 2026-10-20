@@ -24,4 +24,15 @@ class Solution3622 {
         }
         return n % sum == 0 && n % product == 0;
     }
+
+    public boolean checkDivisibility1(int n) {
+        int sum = 0;
+        int m = 1;
+        for (int x = n; x > 0; x /= 10) {
+            int d = x % 10;
+            sum += d;
+            m *= d;
+        }
+        return n % (sum + m) == 0;
+    }
 }
