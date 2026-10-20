@@ -13,16 +13,14 @@ class Solution3622 {
     }
 
     public boolean checkDivisibility(int n) {
-        int x = n;
         int sum = 0;
         int product = 1;
-        while (x > 0) {
+        for (int x = n; x > 0; x /= 10) {
             int temp = x % 10;
             sum += temp;
             product *= temp;
-            x /= 10;
         }
-        return n % sum == 0 && n % product == 0;
+        return n % (sum + product) == 0;
     }
 
     public boolean checkDivisibility1(int n) {
