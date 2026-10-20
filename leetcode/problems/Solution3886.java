@@ -20,7 +20,7 @@ class Solution3886 {
         int[] nextDec = new int[n]; // nums[nextDec[i]] > nums[nextDec[i] + 1]
         nextDec[n - 1] = n;
         int p = n;
-        // 对于每个 i, 记录下一个递减位置
+        // 对于每个 i, 记录下一个递减的位置
         for (int i = n - 2; i >= 0; i--) {
             if (nums[i] > nums[i + 1]) {
                 p = i;
@@ -51,8 +51,9 @@ class Solution3886 {
                 if (nums[l] < lastMax) {
                     return 0;
                 }
+                lastMax = nums[r];
             } else {
-                // [l, m] 第一段, [m+1, r] 是第二段
+                // [l, m] 是第一段, [m+1, r] 是第二段
                 // 第二段必须是递增的, 且第二段的最小值必须 >= 上一段的最大值, 且第二段的最大值必须 <= 第一段的最小值
                 if (nextDec[m + 1] < r || nums[m + 1] < lastMax || nums[r] > nums[l]) {
                     return 0;
