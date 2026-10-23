@@ -48,7 +48,7 @@ class Solution3699 {
         int[] ints = new int[k];
         Arrays.fill(ints, 1);
 
-        for (int i = 1; i < k; i++) {
+        for (int i = 1; i < n; i++) {
             if (i % 2 > 0) {
                 long pre = 0;
                 for (int j = 0; j < k; j++) {
