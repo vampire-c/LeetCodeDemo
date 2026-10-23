@@ -16,7 +16,9 @@ import java.util.Arrays;
  */
 class Solution1840 {
     public static void main(String[] args) {
-        new Solution1840();
+        int n = 5;
+        int[][] restrictions = {{2, 1}, {4, 1}};
+        new Solution1840().maxBuilding(n, restrictions);
     }
 
     public int maxBuilding(int n, int[][] restrictions) {
