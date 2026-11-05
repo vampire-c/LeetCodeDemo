@@ -35,7 +35,7 @@ class Solution4068 {
             int end = m[1];
             int revenue = m[2];
             long f = revenue;
-            if (start >= end) {
+            if (start >= end0) {
                 // 左边有会议
                 int j = search(meetings, i, start);
                 f += preMax[j + 1] + start;
