@@ -1,4 +1,4 @@
-package leetcode.problems.lcp;
+package leetcode.lcp;
 
 import java.util.ArrayList;
 import java.util.Arrays;

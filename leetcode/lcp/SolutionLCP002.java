@@ -1,4 +1,4 @@
-package leetcode.problems.lcp;
+package leetcode.lcp;
 
 /*
 LCP 02. 分式化简

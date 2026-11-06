@@ -1,4 +1,4 @@
-package leetcode.problems.lcp;
+package leetcode.lcp;
 
 /*
 LCP 01. 猜数字

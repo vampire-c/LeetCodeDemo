@@ -1,7 +1,6 @@
-package leetcode.problems.lcp;
+package leetcode.lcp;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 /*
 LCP 05. 发 LeetCoin
