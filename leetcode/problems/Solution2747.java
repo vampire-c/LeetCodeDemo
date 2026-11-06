@@ -32,7 +32,7 @@ class Solution2747 {
         for (int qid : idx) {
             int q = queries[qid];
             // 进入窗口
-            while (right < logs.length && logs[right][q] <= q) {
+            while (right < logs.length && logs[right][1] <= q) {
                 int i = logs[right][0];
                 if (cnt[i] == 0) {
                     notReceives--;
