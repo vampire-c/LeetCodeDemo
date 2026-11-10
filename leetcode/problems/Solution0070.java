@@ -6,30 +6,96 @@ package leetcode.problems;
  */
 class Solution0070 {
 
-     public static void main(String[] args) {
-        new Solution0070().climbStairs(9);
+    public static void main(String[] args) {
+        int n = 3;
+        new Solution0070().climbStairs1(n);
     }
-
 
     public int climbStairs(int n) {
-        int x1 = 1;
-        int x2 = 1;
-        int temp;
-        for (int i = 2; i <= n; i++) {
-            temp = x1 + x2;
-            x1 = x2;
-            x2 = temp;
-        }
-        return x2;
+        int[][] m = new int[][]{
+                {1, 1},
+                {1, 0}
+        };
+        int[][] f0 = new int[][]{{1}, {0}};
+        int[][] fn = powMul(m, n, f0);
+        return fn[0][0];
     }
 
-    public static int climbStairs1(int n) {
-        int[] dp = new int[n + 1];
-        dp[0] = 1;
-        dp[1] = 1;
-        for (int i = 2; i <= n; i++) {
-            dp[i] = dp[i - 1] + dp[i - 2];
+    // a^n * f0
+    private int[][] powMul(int[][] a, int n, int[][] f0) {
+        int[][] res = f0;
+        while (n > 0) {
+            if ((n & 1) > 0) {
+                res = mul(a, res);
+            }
+            a = mul(a, a);
+            n >>= 1;
         }
-        return dp[n];
+        return res;
+    }
+
+    // 返回矩阵 a 和矩阵 b 相乘的结果
+    private int[][] mul(int[][] a, int[][] b) {
+        int[][] c = new int[a.length][b[0].length];
+        for (int i = 0; i < a.length; i++) {
+            for (int k = 0; k < a[i].length; k++) {
+                if (a[i][k] == 0) {
+                    continue;
+                }
+                for (int j = 0; j < b[k].length; j++) {
+                    c[i][j] += a[i][k] * b[k][j];
+                }
+            }
+        }
+        return c;
+    }
+
+
+    public int climbStairs4(int n) {
+        int f0 = 1;
+        int f1 = 1;
+        for (int i = 2; i <= n; i++) {
+            int newF = f0 + f1;
+            f0 = f1;
+            f1 = newF;
+        }
+        return f1;
+    }
+
+    public int climbStairs3(int n) {
+        int[] f = new int[n + 1];
+        f[0] = f[1] = 1;
+        for (int i = 2; i <= n; i++) {
+            f[i] = f[i - 1] + f[i - 2];
+        }
+        return f[n];
+    }
+
+    public int climbStairs2(int n) {
+        int[] memo = new int[n + 1];
+        return dfs2(n, memo);
+    }
+
+    private int dfs2(int i, int[] memo) {
+        if (i <= 1) {
+            return 1;
+        }
+        if (memo[i] != 0) {
+            return memo[i];
+        }
+        return memo[i] = dfs2(i - 1, memo) + dfs2(i - 2, memo);
+    }
+
+
+    // 超时
+    public int climbStairs1(int n) {
+        return dfs1(n);
+    }
+
+    private int dfs1(int i) {
+        if (i <= 1) { // 递归边界
+            return 1;
+        }
+        return dfs1(i - 1) + dfs1(i - 2);
     }
 }
