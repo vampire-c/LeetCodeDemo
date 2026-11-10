@@ -8,7 +8,7 @@ class Solution0070 {
 
     public static void main(String[] args) {
         int n = 3;
-        new Solution0070().climbStairs1(n);
+        new Solution0070().climbStairs(n);
     }
 
     public int climbStairs(int n) {
@@ -66,7 +66,9 @@ class Solution0070 {
         int[] f = new int[n + 1];
         f[0] = f[1] = 1;
         for (int i = 2; i <= n; i++) {
-            f[i] = f[i - 1] + f[i - 2];
+            int i1 = f[i - 1];
+            int i2 = f[i - 2];
+            f[i] = i1 + i2;
         }
         return f[n];
     }
@@ -83,7 +85,9 @@ class Solution0070 {
         if (memo[i] != 0) {
             return memo[i];
         }
-        return memo[i] = dfs2(i - 1, memo) + dfs2(i - 2, memo);
+        int i1 = dfs2(i - 1, memo);
+        int i2 = dfs2(i - 2, memo);
+        return memo[i] = i1 + i2;
     }
 
 
@@ -96,6 +100,8 @@ class Solution0070 {
         if (i <= 1) { // 递归边界
             return 1;
         }
-        return dfs1(i - 1) + dfs1(i - 2);
+        int i1 = dfs1(i - 1);
+        int i2 = dfs1(i - 2);
+        return i1 + i2;
     }
 }
