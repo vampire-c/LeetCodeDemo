@@ -13,8 +13,7 @@ class Solution2469 {
 
     public static void main(String[] args) {
         double celsius = 36.50;
-        double[] doubles = new Solution2469().convertTemperature(celsius);
-        System.out.println(doubles[0] + " " + doubles[1]);
+        new Solution2469().convertTemperature(celsius);
     }
 
     public double[] convertTemperature(double celsius) {
