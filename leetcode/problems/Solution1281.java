@@ -5,15 +5,17 @@ package leetcode.problems;
  */
 class Solution1281 {
     public static void main(String[] args) {
-        new Solution1281().subtractProductAndSum(234);
+        int n = 234;
+        new Solution1281().subtractProductAndSum(n);
     }
 
     public int subtractProductAndSum(int n) {
         int product = 1;
         int sum = 0;
         while (n > 0) {
-            product *= n % 10;
-            sum += n % 10;
+            int i = n % 10;
+            product *= i;
+            sum += i;
             n /= 10;
         }
         return product - sum;
