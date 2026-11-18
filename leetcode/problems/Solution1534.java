@@ -77,7 +77,7 @@ class Solution1534 {
                 if (Math.abs(y - z) > b) {
                     continue;
                 }
-                int l = Math.max(Math.max(y - z, z - c), 0);
+                int l = Math.max(Math.max(y - a, z - c), 0);
                 int r = Math.min(Math.min(y + a, z + c), mx);
                 ans += Math.max(s[r + 1] - s[l], 0); // 如果 l>r+1, s[r+1]-s[l] 可能是负数
             }
