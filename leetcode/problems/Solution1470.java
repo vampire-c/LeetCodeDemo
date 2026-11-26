@@ -20,4 +20,41 @@ class Solution1470 {
         }
         return res;
     }
+
+    public int[] shuffle1(int[] nums, int n) {
+        for (int i = 0; i < nums.length; i++) {
+            int num = nums[i];
+            if (num < 0) {
+                // 已访问
+                continue;
+            }
+            int cur = i;
+            while (true) {
+                // 元素 num 要填入 nums[nxt]
+                int nxt;
+                if (cur < n) {
+                    nxt = cur * 2;
+                } else {
+                    nxt = (cur - n) * 2 + 1;
+                }
+                if (nxt == i) {
+                    // 回到起点
+                    // 用负数表示访问过
+                    nums[i] = -num;
+                    break;
+                }
+                // 把 num 填入 nums[nxt] (用负数表示访问过)
+                // 把原来位于nxt的数记位 num
+                int tmp = nums[nxt];
+                nums[nxt] = -num;
+                num = tmp;
+                cur = nxt;
+            }
+        }
+        // 复原
+        for (int i = 0; i < nums.length; i++) {
+            nums[i] = -nums[i];
+        }
+        return nums;
+    }
 }
