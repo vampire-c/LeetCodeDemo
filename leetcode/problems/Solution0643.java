@@ -8,8 +8,9 @@ package leetcode.problems;
 class Solution0643 {
 
     static void main(String[] args) {
-        int[] ints = {1, 12, -5, -6, 50, 3};
-        new Solution0643().findMaxAverage(ints, 4);
+        int[] nums = new int[]{1, 12, -5, -6, 50, 3};
+        int k = 4;
+        new Solution0643().findMaxAverage(nums, k);
     }
 
     public double findMaxAverage(int[] nums, int k) {
