@@ -18,7 +18,7 @@ class Solution4123 {
 
     public long minCost(int[] nums) {
         long f0 = 0;
-        long f1 = Long.MAX_VALUE;
+        long f1 = Long.MAX_VALUE / 2;
 
         for (int i = 1; i < nums.length; i++) {
             int x = nums[i];
