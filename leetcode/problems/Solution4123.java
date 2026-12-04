@@ -20,7 +20,7 @@ class Solution4123 {
         long f0 = 0;
         long f1 = Long.MAX_VALUE / 2;
 
-        for (int i = 1; i < nums.length; i++) {
+        for (int i = 1; i < nums.length - 1; i++) {
             int x = nums[i];
             long newF0 = Math.min(f0, f1 + x);
             f1 = Math.min(f1, f0 + x);
