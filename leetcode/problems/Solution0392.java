@@ -47,43 +47,35 @@ class Solution0392 {
 
     public boolean isSubsequence3(String s, String t) {
         int n = t.length();
-        int[][] dp = new int[n + 1][26];
-        Arrays.fill(dp[n], n);
+        int[][] nxt = new int[n + 1][26];
+        Arrays.fill(nxt[n], n);
         for (int i = n - 1; i >= 0; i--) {
-            dp[i] = dp[i + 1].clone();
-            dp[i][t.charAt(i) - 'a'] = i;
-            System.out.println();
+            nxt[i] = nxt[i + 1].clone();
+            nxt[i][t.charAt(i) - 'a'] = i;
         }
-
+        // 这个写法无论 s 为空还是 t 为空，都能算出正确答案
         int i = -1;
         for (char c : s.toCharArray()) {
-            i = dp[i + 1][c - 'a'];
-            if (i == n) {
+            i = nxt[i + 1][c - 'a'];
+            if (i == n) { // c 不在 t 中,说明 s 不是 t 的子序列
                 return false;
             }
         }
-        return true;
-    }
-
-
-    public boolean isSubsequence2(String s, String t) {
-        if (s.isEmpty()) return true;
-        int index = 0;
-        for (char c : t.toCharArray()) {
-            if (s.charAt(index) == c && ++index == s.length()) {
-                return true;
-            }
-        }
-        return false;
+        return true; // s 是 t 的子序列
     }
 
     public boolean isSubsequence1(String s, String t) {
-        if (s.isEmpty()) return true;
-        char[] sca = s.toCharArray();
-        char[] tca = t.toCharArray();
-        for (int i = 0, j = 0; i < s.length() && j < t.length(); j++) {
-            if (sca[i] == tca[j] && ++i == s.length()) {
-                return true;
+        if (s.isEmpty()) {
+            return true;
+                   }
+        char[] sChars = s.toCharArray();
+        char[] tChars = t.toCharArray();
+        for (int i = 0, j = 0; i < sChars.length && j < tChars.length; j++) {
+            if (sChars[i] == tChars[j]) {
+                if (i == sChars.length - 1) {
+                    return true;
+                }
+                i++;
             }
         }
         return false;
