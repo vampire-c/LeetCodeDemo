@@ -18,50 +18,64 @@ class Solution3983 {
         if (s.length() > t.length()) {
             return false;
         }
-        char[] sca = s.toCharArray();
-        int sl = s.length();
-        int j0 = 0;
-        int j1 = 0;
+
+        char[] sChars = s.toCharArray();
+        int n = sChars.length;
+        int j0 = 0; // 在不修改的情况下，s 的前缀 [0, j0-1] 是 t 的当前前缀的子序列
+        int j1 = 0; // 在改过一次的情况下，s 的前缀 [0, j1-1] 是 t 的当前前缀的子序列
         for (char ch : t.toCharArray()) {
-            if (sca[j1] == ch) {
+            // j1 普通匹配
+            if (sChars[j1] == ch) {
                 j1++;
             }
+
+            // 也可以修改 sChars[j0] 为 ch，强行匹配
             j1 = Math.max(j1, j0 + 1);
-            if (sca[j0] == ch) {
+
+            // j0 普通匹配
+            if (sChars[j0] == ch) {
                 j0++;
             }
-            if (j1 == sl) {
-                return true;}
-        }
 
+            if (j1 == n) {
+                // s 是 t 的子序列
+                return true;
+            }
+        }
         return false;
     }
 
     public boolean canMakeSubsequence2(String s, String t) {
-        char[] sca = s.toCharArray();
-        char[] tca = t.toCharArray();
+        char[] sChars = s.toCharArray();
+        char[] tChars = t.toCharArray();
         int sl = s.length();
         int tl = t.length();
+        // sChars[i,sl-1] 是 tChars[suf[i]tl-1] 的子序列（如果 suf[i]=-1 则不是子序列）
         int[] suf = new int[sl + 1];
         suf[sl] = tl;
         int j = tl;
         for (int i = sl - 1; i >= 0; i--) {
+            // 上一轮循环 sChars[i+1] 匹配了 tChars[j]，减一后继续匹配 sChars[i]
             j--;
-            while (j >= 0 && tca[j] != sca[i]) {
+            while (j >= 0 && tChars[j] != sChars[i]) {
                 j--;
             }
             suf[i] = j;
         }
         if (suf[0] >= 0) {
+            // s 已是 t 的子序列
             return true;
         }
         int pre = -1;
         for (int i = 0; i < sl; i++) {
+            // 此时 sChars[0,i-1] 是 tChars[0,pre] 的子序列（如果 pre=tl 则不是子序列）
+            // 修改 sChars[i]，那么在 pre 和 suf[i+1] 之间，至少要有一个字母
             if (suf[i + 1] - pre > 1) {
                 return true;
             }
+            // 上一轮循环 sChars[i-1] 匹配了 tChars[pre]，加一后继续匹配 sChars[i]
             pre++;
-            while (pre < tl && tca[pre] != sca[i]) {
+            while (pre < tl && tChars[pre] != sChars[i]) {
                 pre++;
             }
         }
@@ -69,17 +83,19 @@ class Solution3983 {
     }
 
     public boolean canMakeSubsequence1(String s, String t) {
-        char[] sca = s.toCharArray();
-        char[] tca = t.toCharArray();
+        char[] sChars = s.toCharArray();
+        char[] tChars = t.toCharArray();
         int sl = s.length();
         int tl = t.length();
+        // sChars[suf[i]:] 是 tChars[i:] 的子序列
         int[] suf = new int[tl + 1];
         suf[tl] = sl;
         int j = sl;
         for (int i = tl - 1; i >= 0; i--) {
-            if (sca[j - 1] == tca[i]) {
+            if (sChars[j - 1] == tChars[i]) {
                 j--;
                 if (j == 0) {
+                    // s 已是 t 的子序列
                     return true;
                 }
             }
@@ -87,10 +103,11 @@ class Solution3983 {
         }
         int pre = -1;
         for (int i = 0; i < tl; i++) {
+            // 此时 sChars[:pre+1] 是 tChars[:i] 的子序列
             if (pre + 2 == suf[i + 1]) {
                 return true;
             }
-            if (sca[pre + 1] == tca[i]) {
+            if (sChars[pre + 1] == tChars[i]) {
                 pre++;
             }
         }
