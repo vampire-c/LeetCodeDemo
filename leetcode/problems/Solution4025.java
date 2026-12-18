@@ -19,15 +19,15 @@ class Solution4025 {
     }
 
     public int minPenalty(int period, int[] lights, int[] arrivalTime) {
-        int mx = 0;
-        for (int light : lights) {
-            mx = Math.max(mx, light);
-        }
         int ans = 0;
-        for (int t : arrivalTime) {
-            t %= period;
-            if (t >= mx) {
-                ans = Math.max(ans, period - t);
+        int lightMax = 0;
+        for (int light : lights) {
+            lightMax = Math.max(lightMax, light);
+        }
+        for (int arrival : arrivalTime) {
+            arrival %= period;
+            if (arrival >= lightMax) {
+                ans = Math.max(ans, period - arrival);
             }
         }
         return ans;
