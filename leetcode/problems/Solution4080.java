@@ -55,7 +55,12 @@ class BusBooking {
         int col = seat.charAt(0) - 'A';
 
         if (rowTimes[col] == 0) {
-            int time = col == 0 && rowTimes[1] > 0 || col == 3 && rowTimes[2] > 0 ? 3 : 1;
+            int time;
+            if ((col == 0 && rowTimes[1] > 0) || (col == 3 && rowTimes[2] > 0)) {
+                time = 3;
+            } else {
+                time = 1;
+            }
             totalTime += time;
             rowTimes[col] = time;
             minTime++;
