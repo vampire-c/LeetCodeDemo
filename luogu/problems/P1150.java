@@ -14,7 +14,7 @@ public class P1150 {
         int total = n;
         int butts = n;
 
-        while (butts > k) {
+        while (butts >= k) {
             int exchanged = butts / k;
             int leftover = butts % k;
 
